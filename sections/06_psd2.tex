@@ -1,0 +1,121 @@
+\chapter{Payment services: PSD2 liability}\label{ch:psd2}
+
+Estimated exam weight: about 10\%. Biancaneve appears in three versions: PIN in a safe drawer (23/24 exam), PIN on paper in the wallet (2026 mock), PIN in the mobile phone (Seminar~5 NEW). Each version changes one fact in the liability analysis.\src{OS p.6--7; Mock C3; S5 p.2--3}
+
+\section{From PSD1 to PSD2}
+
+PSD1 (Directive 2007/64/EC) created one set of rules for payments across the EEA (credit transfers, direct debits, card, mobile and online payments), with information duties and rights and obligations of users, a new category of non-bank payment institutions, and the groundwork for the single euro payments area.\src{CO s.32}
+
+PSD2 (Directive (EU) 2015/2366) aims at a safer, more integrated and competitive payments market: a level playing field including new players, safer payments, consumer protection and lower prices.\src{CO s.33} Its pillars are access to accounts for payment initiation and account information providers, strong customer authentication, and the allocation of liability between payment parties.\src{CO s.34}
+
+\section{The liability rules}
+
+\begin{definitionbox}[art.~69: duties of the user]
+The payment service user:
+\begin{enumerate}[label=(\alph*)]
+\item uses the payment instrument in accordance with the terms governing its issue and use;
+\item notifies the provider without undue delay on becoming aware of the loss, theft, misappropriation or unauthorised use of the instrument.
+\end{enumerate}
+For (a), as soon as he receives the instrument, the user takes all reasonable steps to keep its personalised security credentials safe (art.~69(2)).\src{CO s.36}
+\end{definitionbox}
+
+\begin{definitionbox}[arts~71--73: claim, proof and refund]
+Art.~71: the user obtains rectification of an unauthorised transaction only if he notifies the provider without undue delay on becoming aware of it.\src{CO s.37}
+
+Art.~72: where the user denies having authorised a transaction, the provider must prove that it was authenticated, accurately recorded, entered in the accounts and not affected by a technical breakdown.\src{CO s.38}
+
+Art.~73: for an unauthorised transaction, the payer's provider refunds the amount immediately, and in any event by the end of the following business day after noting or being notified of it, unless it has reasonable grounds to suspect fraud and communicates them in writing to the national authority.\src{CO s.39}
+\end{definitionbox}
+
+\begin{definitionbox}[art.~74: the payer's liability]
+\begin{enumerate}
+\item Art.~74(1), first subparagraph: by derogation from art.~73, the payer may bear losses from a lost, stolen or misappropriated instrument up to a maximum of \texteuro 50. This does not apply where the loss, theft or misappropriation was not detectable to the payer before the payment, unless the payer acted fraudulently.\src{CO s.40}
+\item Art.~74(1), third subparagraph: the payer bears all losses if he acted fraudulently or failed to fulfil one or more of the art.~69 obligations with intent or gross negligence. The \texteuro 50 cap does not apply.\src{CO s.41}
+\item Art.~74(2): where the payer's provider does not require strong customer authentication, the payer bears no losses unless he acted fraudulently. Where the payee or the payee's provider fails to accept SCA, it refunds the damage to the payer's provider.\src{CO s.42}
+\item Art.~74(3): the payer bears no financial consequences of use after notification under art.~69(1)(b), unless he acted fraudulently.\src{CO s.42}
+\end{enumerate}
+\end{definitionbox}
+
+\section{Strong customer authentication}
+
+\begin{definitionbox}[SCA and dynamic linking]
+SCA is an authentication process based on two or more elements categorised as knowledge (something only the user knows: password, PIN), possession (something only the user has: the card, a code-generating device) and inherence (something the user is: fingerprint, voice). The elements are independent, so the breach of one does not compromise the others.\src{CO s.44}
+
+Art.~97(1): providers apply SCA when the payer accesses the account online, initiates an electronic payment, or carries out any remote action that may imply a risk of fraud. For remote electronic payments, SCA must include elements that dynamically link the transaction to a specific amount and payee (art.~97(2)): the payer is aware of amount and payee; the code is specific to them; any change invalidates the code.\src{CO s.45--46} Providers must protect the confidentiality and integrity of credentials (art.~97(3)).\src{CO s.46}
+\end{definitionbox}
+
+A card payment at a shop with card and PIN uses possession and knowledge: it is SCA. A contactless payment without PIN uses possession only: it is not SCA.\src{CO s.44}
+
+\section{Decision tree: who bears the loss?}
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 6mm]
+\node[q=4cm] (a) {Transaction after notification to the bank?};
+\node[a, right=of a] (a1) {Bank bears it (art.~74(3)), unless fraud};
+\node[q=4cm, below=of a] (f) {Payer acted fraudulently?};
+\node[x, right=of f] (f1) {Payer bears all (art.~74(1))};
+\node[q=4cm, below=of f] (s) {Did the bank require SCA for these transactions?};
+\node[a, right=of s] (s1) {Bank bears all (art.~74(2))};
+\node[q=4cm, below=of s] (g) {Art.~69 breached with intent or gross negligence (PIN kept with the card; late notice)?};
+\node[x, right=of g] (g1) {Payer bears all, no cap (art.~74(1) third subpara.)};
+\node[q=4cm, below=of g] (d) {Loss or theft detectable before payment?};
+\node[a, right=of d] (d1) {Bank bears all};
+\node[a=4cm, below=of d] (c) {Payer bears up to \texteuro 50; bank refunds the rest (arts~73, 74(1))};
+\draw[arr] (a) -- node[lab]{yes} (a1);
+\draw[arr] (a) -- node[lab]{no} (f);
+\draw[arr] (f) -- node[lab]{yes} (f1);
+\draw[arr] (f) -- node[lab]{no} (s);
+\draw[arr] (s) -- node[lab]{no} (s1);
+\draw[arr] (s) -- node[lab]{yes} (g);
+\draw[arr] (g) -- node[lab]{yes} (g1);
+\draw[arr] (g) -- node[lab]{no} (d);
+\draw[arr] (d) -- node[lab]{no} (d1);
+\draw[arr] (d) -- node[lab]{yes} (c);
+\end{tikzpicture}
+\srcnote{CO s.36--42}
+\end{center}
+
+The order matters. Art.~74(2) on SCA comes before gross negligence: if the bank did not require SCA, the payer's gross negligence is irrelevant and only fraud makes him liable.\src{CO s.42}
+
+\section{The three Biancaneve variants}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}LLL@{}}
+\toprule
+& 23/24: PIN in a safe drawer at home & Mock 2026: PIN on paper in the wallet with the card & S5 NEW: PIN written in the mobile, stolen with the card\\
+\midrule
+Art.~69(2) & complied: reasonable steps & breached; keeping the PIN with the card is the classic gross negligence & arguable; depends on whether the phone was locked and the note protected\\
+Notice & ``a couple of hours'' after the theft, immediately on becoming aware: without undue delay & same & same\\
+If SCA applied (card + PIN) & payer max \texteuro 50; bank refunds the rest & payer bears all \texteuro 500 & gross negligence: all \texteuro 835; otherwise max \texteuro 50\\
+If no SCA & bank bears all & bank bears all, despite the negligence & bank bears all\\
+After notice & bank bears all & bank bears all & bank bears all\\
+\bottomrule
+\end{tabularx}
+\srcnote{CO s.36--42; OS p.6--7; Mock C3; S5 p.2--3}
+\end{center}
+
+\section{Applied points from the cases}
+
+\begin{enumerate}
+\item The lawyer's SCA argument is strong only if the bank did not require SCA. The bank's legal department replies: (i) under art.~72 the bank can prove that the transactions were authenticated with card and PIN, i.e.\ two independent elements, so SCA was applied and art.~74(2) does not apply; (ii) the customer kept the PIN on paper in the same wallet as the card, which breaches art.~69(2) with gross negligence; (iii) so under art.~74(1) third subparagraph she bears all losses before notification, without the \texteuro 50 cap.\src{CO s.38, 41--44; Mock C3 Q1}
+\item The bank's argument fails for any transaction made without PIN (for example contactless): there SCA was not required and she bears nothing unless fraud.\src{CO s.42}
+\item Notice: she informed the bank as soon as she became aware of the theft. Art.~69(1)(b) runs from awareness, so a couple of hours of unawareness is not undue delay.\src{CO s.36; OS p.7}
+\item ``Who is responsible for what'' (Seminar~5 NEW) asks for a map of duties: the user (art.~69 safekeeping and notice), the payer's bank (art.~73 refund by the next business day, art.~72 burden of proof, art.~97 SCA and protection of credentials), and the payee or its provider (refund to the payer's bank if it failed to accept SCA, art.~74(2)).\src{CO s.36--46; S5 p.3}
+\end{enumerate}
+
+\begin{trapbox}
+\begin{itemize}
+\item Last year's model answer says that without fraud or gross negligence the payer ``would have to bear the entire amount''. Wrong: the cap is \texteuro 50, and zero without SCA.\src{OS p.7; CO s.40, 42}
+\item Citing art.~70 for the user's duty to notify. It is art.~69(1)(b).\src{CO s.36; OS p.7}
+\item Applying gross negligence before checking SCA.\src{CO s.42}
+\item Forgetting art.~72: the burden of proving authentication is on the bank, not the customer.\src{CO s.38}
+\end{itemize}
+\end{trapbox}
+
+\begin{extrabox}[points that lift an answer]
+\begin{itemize}
+\item State your assumption about SCA explicitly and answer both branches, as the 23/24 model answer does.\src{OS p.7}
+\item Note the purpose of art.~74(2): the cost of not using SCA falls on the party that chose not to use it, which gives providers an incentive to adopt it.\src{CO s.43}
+\item \beyond{Art.~71(1) PSD2} also sets an outer limit of 13 months from the debit date for notifying unauthorised transactions. The slide reproduces only the ``without undue delay'' part.\src{CO s.37}
+\end{itemize}
+\end{extrabox}

@@ -1,0 +1,217 @@
+\chapter{Quick-reference annex}\label{ch:annex}
+
+\section{Flowcharts}
+
+The topic chapters contain the detailed decision trees: prudential supervisor (Chapter~\ref{ch:supervision}), CDD (Chapter~\ref{ch:aml}), EBA powers (Chapter~\ref{ch:euauth}), ius variandi (Chapter~\ref{ch:contracts}), PSD2 liability (Chapter~\ref{ch:psd2}), bank in trouble (Chapter~\ref{ch:crisis}), MiFID tests (Chapter~\ref{ch:mifid}). The two charts below are for the first minute of each case and for passport timing.
+
+\subsection{Triage: what is this question about?}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 5mm]
+\node[q=3.6cm] (s) {Read the question: what relationship is at stake?};
+\node[a=3cm, below left=8mm and 18mm of s] (p) {Bank and authority, stability: prudential (Ch.~2, 8)};
+\node[a=3cm, below=8mm of s] (c) {Bank and client: conduct (Ch.~5, 6, 9)};
+\node[a=3cm, below right=8mm and 18mm of s] (m) {Bank and the criminal economy: AML (Ch.~3)};
+\node[q=3cm, below=of p] (p2) {Bank failing or illiquid? Crisis (Ch.~7)};
+\node[q=3cm, below=of c] (c2) {Contract change? UCTD. Card loss? PSD2. Investment? MiFID};
+\node[q=3cm, below=of m] (m2) {Obliged entity, CDD, STR, supervisor};
+\node[x=11cm, below=12mm of c2] (e) {Is an authority failing to apply EU law, or is systemic risk at stake? EBA art.~17--19 / ESRB / AMLA (Ch.~4, 3)};
+\draw[arr] (s) -- (p); \draw[arr] (s) -- (c); \draw[arr] (s) -- (m);
+\draw[arr] (p) -- (p2); \draw[arr] (c) -- (c2); \draw[arr] (m) -- (m2);
+\draw[arr] (p2) -- (e); \draw[arr] (c2) -- (e); \draw[arr] (m2) -- (e);
+\end{tikzpicture}
+\srcnote{L2 s.15; L1 s.21, 28}
+\end{center}
+
+\subsection{Passport timeline}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 9mm]
+\node[q=3.1cm] (l) {Home licence covers the activity? (art.~33, Annex~I)};
+\node[q=3.1cm, right=of l] (n) {Notify home authority (art.~35: State, programme, address, managers)};
+\node[q=3.1cm, right=of n] (h) {Home forwards to host within 3 months (branch) or 1 month (services, art.~39)};
+\node[a=3.1cm, below=of h] (o) {Branch operates; host: arts~40, 41, 43; conduct and AML: host};
+\node[x=3.1cm, below=of l] (x) {No: extend the licence at home first};
+\draw[arr] (l) -- node[lab]{yes} (n); \draw[arr] (n) -- (h); \draw[arr] (h) -- (o); \draw[arr] (l) -- node[lab]{no} (x);
+\end{tikzpicture}
+\srcnote{L3 s.30--39}
+\end{center}
+
+\section{Who is competent: authority tables}
+
+\begin{longtable}{@{}P{4.6cm}P{4.9cm}P{5.0cm}@{}}
+\toprule
+Matter & Inside the Banking Union & Outside (e.g.\ Denmark)\\
+\midrule
+\endhead
+Licence, withdrawal, qualifying holdings & ECB for all banks (common procedures) & national authority\\
+Day-to-day prudential, significant bank & ECB & national authority\\
+Day-to-day prudential, less significant & NCA under ECB oversight (art.~6(5) SSMR) & national authority\\
+Prudential, branch of a home-State bank & home supervisor; host arts~40, 41, 43 & same\\
+Branch of a non-participating-State bank in a participating State & host tasks in the SSM (art.~4(2)) & n.a.\\
+Third-country branch & national authority, not ECB (art.~47 ff.) & national authority\\
+Conduct (contracts, MiFID, PSD2) & national authority where the service is provided & same\\
+AML & national AML supervisor (host for branches); AMLA for selected entities from 2028 & same\\
+Suspicious transaction reports & national FIU & national FIU\\
+Macroprudential buffers & national designated authority; ECB may set higher (art.~5 SSMR) & national designated authority\\
+Systemic risk warnings & ESRB (soft law) & ESRB (soft law)\\
+Liquidity to a solvent bank & NCB via ELA (ECB may restrict) & national central bank\\
+FOLTF & ECB (or SRB) & national authority\\
+Resolution & SRB; NRAs implement; SRF & national resolution authority; national fund\\
+NCA breaching EU banking law & EBA art.~17 & EBA art.~17\\
+Disagreement between authorities & EBA art.~19 & EBA art.~19\\
+Insurers & national insurance supervisor, EIOPA; not ECB, not EBA & same\\
+\bottomrule
+\end{longtable}
+\srcnote{L1 s.27--28, 36--39; L2 s.9, 14, 31--32, 37--49; L3 s.29, 35--40; CM s.8, 14; A1 s.16; A2 s.15--16; OS p.10--18}
+
+\section{Article cheat sheet}
+
+\begin{longtable}{@{}P{3.2cm}P{11.3cm}@{}}
+\toprule
+Article & Content\\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\textit{Treaties}}\\
+art.~114 TFEU & legal basis of the EBA Regulation, SRMR and 2024 AML package\\
+art.~123 TFEU & prohibition of monetary financing (Gauweiler)\\
+art.~127(1)--(2) TFEU & ESCB: price stability; monetary policy tasks\\
+art.~127(6) TFEU & supervisory tasks to the ECB; insurance excluded\\
+\multicolumn{2}{@{}l}{\textit{SSMR (Reg.~1024/2013)}}\\
+art.~1 & objectives: safety and soundness; unity and integrity of the internal market\\
+art.~2 & participating Member State\\
+art.~4(1)(a)--(i) & exclusive ECB tasks; (a) licences, (c) qualifying holdings, (i) early intervention, no resolution\\
+art.~4(2), (3) & host tasks for branches of non-participating banks; ECB applies national transposition of Directives\\
+art.~5 & macroprudential: national buffers, 10/5 working days; ECB may set higher\\
+art.~6 & SSM = ECB + NCAs; significance (\texteuro 30 bn; 20\% GDP; top three; ESM); 6(5) LSIs\\
+art.~7 & close cooperation\\
+\multicolumn{2}{@{}l}{\textit{EBA Regulation (Reg.~1093/2010)}}\\
+art.~8 & tasks\\
+art.~10 & RTS: technical, no policy choices; Commission 3 months; EBA 6 weeks\\
+art.~15 & ITS\\
+art.~16 & guidelines: comply or explain within 2 months\\
+art.~17 & breach of Union law; 17(6) decision to the institution, directly applicable law\\
+art.~18 & emergencies: facilitate and coordinate\\
+art.~19 & disagreements between authorities\\
+\multicolumn{2}{@{}l}{\textit{ESRB Regulation (Reg.~1092/2010)}}\\
+arts~3, 16, 17 & mandate and tasks; warnings and recommendations; follow-up, comply or explain\\
+\multicolumn{2}{@{}l}{\textit{CRD IV (Dir.~2013/36/EU)}}\\
+arts~8--15 & authorisation; \texteuro 5 m capital (\texteuro 1 m option); two directors; shareholders; 6/12 months\\
+art.~17 & no host authorisation for branches\\
+art.~33, Annex~I & passport for activities covered by the licence\\
+art.~35 / 39 & branch notification, 3 months / services, 1 month\\
+art.~40 / 41 / 43 & host reporting / breach procedure / emergency precautionary measures\\
+art.~47 ff. & third-country branches\\
+arts~74, 76, 88, 91, 92, 95 & governance; risk, nomination, remuneration committees for significant institutions\\
+art.~101 & review of internal models at least every 3 years\\
+arts~129--133, 141 & buffers; distribution restrictions\\
+\multicolumn{2}{@{}l}{\textit{CRR (Reg.~575/2013)}}\\
+art.~4(1)(1) & credit institution\\
+arts~25--72 & CET1, AT1, T2, own funds\\
+art.~92 & 4.5\% / 6\% / 8\% of TREA\\
+arts~107--177 & standardised and IRB approaches\\
+arts~412--414 & LCR (30 days), NSFR, breach and restoration plan\\
+\multicolumn{2}{@{}l}{\textit{BRRD (Dir.~2014/59/EU) and SRMR (Reg.~806/2014)}}\\
+arts~5--6, 10--13 BRRD & recovery plans, resolution plans, groups\\
+arts~27--30 BRRD & early intervention\\
+art.~32 BRRD / 18 SRMR & resolution conditions\\
+art.~32(4)(d)(iii) BRRD & precautionary recapitalisation\\
+art.~36 & valuation\\
+arts~38--55 & sale of business, bridge, asset separation, bail-in\\
+arts~73--75 & no creditor worse off\\
+\multicolumn{2}{@{}l}{\textit{Conduct}}\\
+arts~1, 3, 6, Annex UCTD & scope; unfair term; not binding; 1(j) and 2(b)\\
+arts~24, 25, 27, 30 MiFID II & best interests; suitability, appropriateness, execution only; best execution; ECPs\\
+arts~69, 71--74, 97 PSD2 & user duties; notice; burden of proof; refund; payer liability; SCA\\
+\multicolumn{2}{@{}l}{\textit{AML}}\\
+Dir.~91/308/EEC & First Directive: identification, records, reporting\\
+Dir.~2001/97/EC & Second: professionals, high-value dealers, casinos\\
+Third Directive & CDD, PEPs, simplified CDD (slides: ``2006/70/EC'', see Chapter~\ref{ch:aml})\\
+Dir.~2015/849, 2018/843 & Fourth and Fifth: UBO, registers, PEPs 12 months, crypto\\
+Reg.~2024/1624 (AMLR) & single rulebook from 10 July 2027; art.~3(3)(n)--(o) football; art.~5 exemptions; art.~59 cash limit\\
+Reg.~2024/1620 (AMLAR) & AMLA; art.~12 selection; direct and indirect powers\\
+\bottomrule
+\end{longtable}
+
+\section{Numbers and thresholds}
+
+\begin{longtable}{@{}P{8.2cm}P{3.4cm}P{2.9cm}@{}}
+\toprule
+Item & Figure & Source\\
+\midrule
+\endhead
+Significance: total assets & ${>}$ \texteuro 30 bn & L2 s.46\\
+Significance: assets / GDP & ${>}$ 20\% unless assets ${<}$ \texteuro 5 bn & L2 s.46\\
+Significance: cross-border & ${>}$ \texteuro 5 bn and ${>}$ 20\% cross-border & L2 s.48\\
+Significance: largest banks per State & three & L2 s.47\\
+Art.~5 SSMR notice / objection & 10 / 5 working days & L2 s.42\\
+Initial capital & \texteuro 5 m (option \texteuro 1 m) & L3 s.22\\
+Persons effectively directing the business & at least two & L3 s.23\\
+Authorisation decision & 6 months (refusal) / 12 months & L3 s.27\\
+Qualifying holding & 10\%; 20, 30, 50\% & L3 s.25\\
+Branch notification forwarded & 3 months & L3 s.33\\
+Services notification forwarded & 1 month & L3 s.34\\
+EBA decision under art.~19 in CRD IV disputes & 24 hours & L3 s.37\\
+RTS: Commission decision / EBA resubmission & 3 months / 6 weeks & L1 s.31\\
+Guidelines: confirm compliance & 2 months & L1 s.34\\
+Art.~17: recommendation / reply / compliance & 2 months / 10 working days / 1 month & L1 s.36--37\\
+Art.~17: Commission formal opinion / reply & 3 months (+1) / 10 working days & L1 s.37\\
+CET1 / Tier 1 / total capital & 4.5\% / 6\% / 8\% of TREA & PR s.13\\
+Capital conservation buffer & 2.5\% & PR s.28\\
+G-SII buffer & 1\% to 3.5\%, at least 5 subcategories & PR s.31\\
+Systemic risk buffer & at least 1\% & PR s.32\\
+Tier 2 credit risk adjustments & 1.25\% (SA) / 0.6\% (IRB) & PR s.11\\
+IRB review & at least every 3 years & PR s.25\\
+LCR horizon & 30 days & PR s.35\\
+NSFR: available stable funding & more than one year & PR s.36\\
+ELA reporting to the ECB & within 2 business days & L2 s.33\\
+SRF target & at least 1\% of covered deposits, 2016--2023 & CM s.17\\
+Bridge institution & 2 years, extendable & CM s.21\\
+PSD2 payer cap & \texteuro 50 & CO s.40\\
+PSD2 refund & by end of next business day & CO s.39\\
+UCTD ius variandi notice (national practice) & e.g.\ two months & CO s.8\\
+MiFID large undertaking (two of three) & \texteuro 20 m BS, \texteuro 40 m turnover, \texteuro 2 m own funds & CO s.19\\
+AML identification / CDD occasional transaction & \texteuro 15{,}000 & A1 s.7, 14\\
+High-value dealers, Second Directive & \texteuro 15{,}000 cash & A1 s.11\\
+Traders in goods cash, Fourth Directive & \texteuro 10{,}000 & A1 s.30\\
+EU cash limit (AMLR art.~59) & \texteuro 10{,}000 & A2 s.12\\
+Beneficial owner & more than 25\% & A1 s.25\\
+PEP enhanced CDD after leaving office & at least 12 months & A1 s.29\\
+AMLA assessment: credit institutions / other FIs & ${\geq}$ 7 / ${\geq}$ 10 Member States & A2 s.16\\
+AMLA direct supervision & up to 40 financial entities, from 2028 & FB s.10\\
+AMLA takeover of non-selected entity (Commission proposal, art.~30) & max 3 years & A2 s.20\\
+AMLR applies / football provisions & 10 July 2027 / 10 July 2029 & FB s.9, 18\\
+Football club exemption (top division) & turnover ${<}$ \texteuro 5 m in each of 2 years + low risk & FB s.15\\
+Commission objection to exemption & 2 months & FB s.15\\
+AML records & at least 5 years & FB s.11, 14\\
+\bottomrule
+\end{longtable}
+
+
+\section{Key definitions}
+
+\begin{longtable}{@{}P{3.6cm}P{10.9cm}@{}}
+\toprule
+Term & Definition (source)\\
+\midrule
+\endhead
+Credit institution & undertaking taking deposits or other repayable funds from the public and granting credits for its own account (art.~4(1)(1) CRR; L3 s.2)\\
+Prudential supervision & bank and public authorities; structural standards; financial stability (L2 s.15)\\
+Conduct supervision & bank and customers; behavioural standards; protects the weaker party (L2 s.15)\\
+Home country control & home authority has prime competence over the bank and its branches (L1 s.26; L3 s.30)\\
+Participating Member State & euro area or close cooperation (art.~2 SSMR; L2 s.35)\\
+Qualifying holding & 10\% or more of capital or votes, or significant influence (L3 s.25)\\
+ELA & NCB liquidity to a solvent institution with temporary liquidity problems, outside monetary policy (L2 s.31)\\
+FOLTF & breach justifying withdrawal; negative equity; liquidity crisis; public support needed (CM s.14)\\
+Resolution & restructuring through resolution tools to preserve critical functions and stability (CM s.14)\\
+NCWO & no shareholder or creditor worse off than in insolvency (recital 62, arts~73--75 BRRD; CM s.16)\\
+Unfair term & not individually negotiated; contrary to good faith, significant imbalance to the consumer's detriment (art.~3 UCTD; CO s.5)\\
+Ius variandi & unilateral change in contracts of indeterminate duration under four conditions (CO s.8)\\
+SCA & two or more independent elements of knowledge, possession, inherence (CO s.44)\\
+Money laundering & intentional conversion or transfer of property known to derive from crime, to conceal its origin (A1 s.9)\\
+CDD & identify and verify; beneficial owner; purpose and nature; ongoing monitoring (A1 s.13)\\
+Beneficial owner & natural person ultimately owning or controlling the customer; more than 25\% for companies (A1 s.25)\\
+PEP & person entrusted with prominent public functions, family and close associates (A1 s.15, 29)\\
+Selected obliged entity & entity directly supervised by AMLA after the art.~12 AMLAR assessment (A2 s.16)\\
+\bottomrule
+\end{longtable}

@@ -1,0 +1,111 @@
+% ============================================================
+% preamble.tex -- every package, layout choice and macro lives here
+% EU Banking Law exam guide. Compiles with pdfLaTeX (latexmk -pdf); Overleaf-safe.
+% ============================================================
+
+% ---------- Encoding and fonts ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% ---------- Page layout ----------
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{EU Banking Law Exam Guide}}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\usepackage[hang,flushmargin]{footmisc}
+
+% ---------- Maths ----------
+\usepackage{amsmath,amssymb}
+
+% ---------- Tables, lists, floats ----------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em,parsep=0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+
+% ---------- Colours and boxes ----------
+\usepackage[dvipsnames]{xcolor}
+\definecolor{defcol}{RGB}{31,78,121}
+\definecolor{fmlcol}{RGB}{0,110,90}
+\definecolor{excol}{RGB}{90,90,90}
+\definecolor{trapcol}{RGB}{180,40,40}
+\definecolor{chkcol}{RGB}{200,120,0}
+\definecolor{xtrcol}{RGB}{110,60,150}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable}
+
+% Standard environments (same definitions as the other courses' notes)
+\newtcolorbox{definitionbox}[1][]{breakable,enhanced,colback=defcol!4,colframe=defcol,
+  fonttitle=\bfseries,title={Definition\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox{formulabox}[1][]{breakable,enhanced,colback=fmlcol!4,colframe=fmlcol,
+  fonttitle=\bfseries,title={Formula\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox{trapbox}[1][]{breakable,enhanced,colback=trapcol!3,colframe=trapcol,
+  fonttitle=\bfseries,title={Exam trap\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox{checkbox}[1][]{breakable,enhanced,colback=chkcol!5,colframe=chkcol,
+  fonttitle=\bfseries,title={Source check\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox[auto counter,number within=chapter]{example}[2][]{breakable,enhanced,
+  colback=white,colframe=excol,boxrule=0.5pt,arc=1mm,fonttitle=\bfseries,
+  title={Example~\thetcbcounter: #2},#1}
+
+% Additional boxes requested in the approved outline (answer template, 30L extras, cases)
+\newtcolorbox{templatebox}[1][]{breakable,enhanced,colback=fmlcol!4,colframe=fmlcol,
+  fonttitle=\bfseries,title={Answer template\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox{extrabox}[1][]{breakable,enhanced,colback=xtrcol!4,colframe=xtrcol,
+  fonttitle=\bfseries,title={30L extra\ifx\relax#1\relax\else: #1\fi},boxrule=0.6pt,arc=1mm}
+\newtcolorbox[auto counter]{casebox}[2][]{breakable,enhanced,colback=chkcol!3,colframe=excol,
+  boxrule=0.5pt,arc=1mm,fonttitle=\bfseries,title={Case~\thetcbcounter: #2},#1}
+\newtcolorbox{answerbox}[1][]{breakable,enhanced,colback=white,colframe=defcol!70,
+  boxrule=0.5pt,arc=1mm,fonttitle=\bfseries,title={Model answer\ifx\relax#1\relax\else: #1\fi}}
+
+% ---------- Source citations and flags ----------
+% \src{L2 s.46} -> footnote with the source tag (legend in the front matter)
+\newcommand{\src}[1]{\footnote{\textsf{[#1]}}}
+% \srcnote{...}: source line under a table or figure, inside its center environment
+\newcommand{\srcnote}[1]{\par\smallskip{\footnotesize\textit{Sources}}\src{#1}}
+% \uncertain{...}: claim the sources do not settle
+\newcommand{\uncertain}[1]{\textcolor{trapcol}{#1}\textsuperscript{\textcolor{trapcol}{\textsf{?}}}}
+% \beyond{...}: real provision not in the 2026 slides; use only in 30L extras
+\newcommand{\beyond}[1]{\textcolor{xtrcol}{#1}\textsuperscript{\textcolor{xtrcol}{\textsf{BS}}}}
+
+% ---------- Diagrams ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\tikzset{
+  q/.style={draw=defcol,fill=defcol!6,rounded corners=2pt,align=center,font=\footnotesize,
+    text width=#1,inner sep=3pt},
+  q/.default=3.3cm,
+  a/.style={draw=fmlcol,fill=fmlcol!7,align=center,font=\footnotesize,text width=#1,inner sep=3pt},
+  a/.default=3.3cm,
+  x/.style={draw=trapcol,fill=trapcol!6,align=center,font=\footnotesize,text width=#1,inner sep=3pt},
+  x/.default=3.3cm,
+  arr/.style={-{Stealth[length=2mm]},thick,draw=black!70},
+  lab/.style={font=\scriptsize\itshape,fill=white,inner sep=1pt}
+}
+
+% ---------- Links (last) ----------
+\usepackage[hidelinks]{hyperref}

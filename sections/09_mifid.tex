@@ -1,0 +1,101 @@
+\chapter{Investment services: MiFID II conduct}\label{ch:mifid}
+
+Estimated exam weight: about 5\%. MiFID II enters the cases in two ways: as the authorisation a bank needs before passporting investment services (Begemoth), and as the conduct rules a retail client invokes after a loss on CoCos (LP Morgan). The investment-services angle of Sahid Bank and Bank First belongs here too.\src{OS p.2, 15--16; Mock C1, C2}
+
+\section{Scope}
+
+MiFID II (Directive 2014/65/EU) and MiFIR establish a comprehensive regime for the execution of transactions in financial instruments. The Directive covers undertakings whose regular business is providing investment services or performing investment activities on a professional basis (recitals 12--13).\src{CO s.11}
+
+\begin{itemize}
+\item Art.~1: it applies to investment firms, market operators, data reporting services providers and third-country firms providing investment services through a branch in the Union. Parts of it also apply to credit institutions authorised under CRD IV when they provide investment services.\src{CO s.12}
+\item Art.~4(1)(1): an investment firm is a legal person whose regular business is providing investment services to third parties or performing investment activities on a professional basis.\src{CO s.13}
+\item Annex~I, section~C: financial instruments (transferable securities, money-market instruments, fund units, derivatives \ldots). Section~A: investment services (reception and transmission of orders; execution of orders; dealing on own account; portfolio management; investment advice; underwriting or placing with firm commitment; placing without firm commitment; operating an MTF; operating an OTF).\src{CO s.14--15}
+\item Art.~6: the authorisation specifies the services the firm may provide and is valid in the whole Union, through branches or free provision of services (the MiFID passport).\src{CO s.16}
+\end{itemize}
+
+\section{Client categories}
+
+Firms categorise clients to set the level of protection and must inform them of their category and of their right to ask for a different one.\src{CO s.18}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}L@{}}
+\toprule
+Category & Content\\
+\midrule
+Professional (Annex~II) & clients with the experience, knowledge and expertise to make their own decisions and assess the risks: authorised financial entities; large undertakings meeting two of balance sheet \texteuro 20 million, net turnover \texteuro 40 million, own funds \texteuro 2 million; governments, central banks, supranational institutions\\
+Elective professional & retail clients who opt out in writing; the firm must first assess their expertise, otherwise they stay retail\\
+Eligible counterparties (art.~30) & sub-category of professionals with the lowest protection (investment firms, credit institutions, insurers, funds, governments, central banks); most of arts~24, 25, 27 do not apply to transactions with them\\
+Retail & the residual class with maximum protection: typically individuals, also entities failing the professional test, or professionals opting for retail treatment\\
+\bottomrule
+\end{tabularx}
+\srcnote{CO s.18--22}
+\end{center}
+
+\section{Conduct of business rules}
+
+Investor protection is in arts~24--30: categorisation, best interests, information, best execution, suitability, appropriateness, execution only.\src{CO s.17}
+
+\begin{definitionbox}[art.~24: best interests and product governance]
+When providing investment services, a firm acts honestly, fairly and professionally in accordance with the best interests of its clients. Manufacturers design instruments for an identified target market and a compatible distribution strategy.\src{CO s.23}
+\end{definitionbox}
+
+\begin{definitionbox}[art.~25: suitability, appropriateness, execution only]
+\begin{enumerate}
+\item Staff who advise or inform clients must have the necessary knowledge and competence (art.~25(1)).
+\item Suitability (art.~25(2)): for investment advice and portfolio management, the firm obtains information on the client's knowledge and experience, financial situation including ability to bear losses, and investment objectives including risk tolerance, and recommends only suitable services and instruments.\src{CO s.24} Details in Delegated Regulation 2017/565: income, assets, commitments, horizon, risk profile, purposes.\src{CO s.28 (image), 29}
+\item Appropriateness (art.~25(3)): for other services, the firm asks about knowledge and experience relevant to the product, and warns the client if the product is not appropriate or if information is insufficient (standardised warnings allowed).\src{CO s.25}
+\item Execution only (art.~25(4)): no appropriateness test where the service is only execution or reception and transmission of orders, on non-complex instruments, at the client's initiative, with a clear warning that the protection does not apply.\src{CO s.26}
+\item Reports (art.~25(6)): adequate reports in a durable medium, including costs; for advice, a suitability statement before the transaction.\src{CO s.27, 30}
+\end{enumerate}
+\end{definitionbox}
+
+Professional clients are presumed to have the necessary knowledge and experience; for advice to professionals, the firm may assume they can bear the related risks.\src{CO s.29}
+
+\begin{definitionbox}[art.~27: best execution]
+Firms take all sufficient steps to obtain the best possible result considering price, costs, speed, likelihood of execution and settlement, size and nature of the order; a specific client instruction prevails. For retail clients the best result is determined by total consideration (price plus all execution costs).\src{CO s.31}
+\end{definitionbox}
+
+\section{Decision tree: which conduct test?}
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 6mm]
+\node[q=4cm] (c) {Client category?};
+\node[a, right=of c] (ec) {Eligible counterparty: art.~30 lifts most of arts~24, 25, 27};
+\node[q=4cm, below=of c] (s) {Service = investment advice or portfolio management?};
+\node[a, right=of s] (su) {Suitability (art.~25(2)): knowledge, finances, ability to bear losses, objectives};
+\node[q=4cm, below=of s] (e) {Execution or RTO only, non-complex instrument, client initiative, warning?};
+\node[a, right=of e] (eo) {Execution only (art.~25(4))};
+\node[a=4cm, below=of e] (ap) {Appropriateness (art.~25(3)): knowledge and experience; warning if inappropriate};
+\draw[arr] (c) -- node[lab]{ECP} (ec);
+\draw[arr] (c) -- node[lab]{retail / prof.} (s);
+\draw[arr] (s) -- node[lab]{yes} (su);
+\draw[arr] (s) -- node[lab]{no} (e);
+\draw[arr] (e) -- node[lab]{yes} (eo);
+\draw[arr] (e) -- node[lab]{no} (ap);
+\end{tikzpicture}
+\srcnote{CO s.21, 24--26}
+\end{center}
+
+\section{Applied points from the cases}
+
+\begin{enumerate}
+\item A bank licensed only for traditional banking cannot passport investment services: it first needs an extended authorisation covering them (MiFID II), and Annex~I CRD IV lists portfolio management and trading among the activities subject to mutual recognition once authorised.\src{OS p.2; L3 s.32; CO s.16}
+\item CoCos are complex instruments: execution only is excluded and a retail client must at least pass the appropriateness test, with suitability if the bank advised him. A loss after conversion without adequate information on the risk is a conduct complaint for the national authority where the service was provided, not for the ECB.\src{CO s.24--26; OS p.16}
+\item If a Danish insurance broker sells the German bank's CoCos to a Danish client, conduct supervision moves to the Danish authority; the ECB's prudential supervision of the bank does not change.\src{OS p.16}
+\item Sahid Bank is ``primarily'' an investment services bank. If its Danish subsidiary takes deposits and grants credit, it is a credit institution under CRD IV; if it only provides investment services, it is an investment firm authorised under MiFID II. State which reading you adopt.\src{L3 s.2; CO s.13; Mock C1}
+\end{enumerate}
+
+\begin{trapbox}
+\begin{itemize}
+\item Confusing suitability (advice and portfolio management; three elements) with appropriateness (other services; knowledge and experience only).\src{CO s.24--25}
+\item Applying execution only to complex products or to bank-initiated sales.\src{CO s.26}
+\item Sending a MiFID conduct complaint to the ECB.\src{L2 s.15; OS p.16}
+\end{itemize}
+\end{trapbox}
+
+\begin{extrabox}
+\begin{itemize}
+\item Name the product governance rule of art.~24(2) (target market) when a complex product reaches retail clients.\src{CO s.23}
+\item \beyond{Art.~35(8) MiFID II} gives the host State supervision of the conduct rules applied by a branch.
+\end{itemize}
+\end{extrabox}

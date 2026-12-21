@@ -1,0 +1,107 @@
+\chapter{Bank contracts: unfair terms and ius variandi}\label{ch:contracts}
+
+Estimated exam weight: about 10\%. Unilateral changes to bank contracts appear in Mock Case~3 (Q2 and Q3), in the 23/24 exam (Biancaneve, five-year loan) and in Banca Ole, which is in both Seminar~5 25/26 and Seminar~5 NEW.\src{Mock C3; OS p.7--8, 18--19; S5 p.1--2}
+
+\section{From party autonomy to consumer protection}
+
+Traditional contract law treats the parties as equals regardless of bargaining power: the purchaser must investigate the terms (liberal approach).\src{CO s.2} For consumers and financial users the EU has taken a more protective approach, through a constellation of acts: the Unfair Terms Directive, the Distance Financial Services Directive, MiFID II and MiFIR, the Consumer Credit Directive and the Mortgage Credit Directive.\src{CO s.3}
+
+\section{The Unfair Contract Terms Directive (93/13/EEC)}
+
+\begin{definitionbox}[scope, art.~1]
+The Directive approximates national rules on unfair terms in contracts concluded between a seller or supplier and a consumer. It covers all contracts, financial contracts included. A consumer is a natural person acting for purposes outside his trade, business or profession.\src{CO s.4}
+\end{definitionbox}
+
+\begin{definitionbox}[unfair term, art.~3]
+A contractual term that has not been individually negotiated is unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties' rights and obligations under the contract, to the detriment of the consumer (art.~3(1)). Three elements: not individually negotiated; significant imbalance; to the consumer's detriment.
+
+Good faith has a substantive side (the bank must not take advantage of the consumer's state of necessity or inexperience) and a formal side (terms written legibly, clearly and without traps).\src{CO s.5}
+
+A term is always regarded as not individually negotiated where it was drafted in advance and the consumer could not influence its substance, particularly in a pre-formulated standard contract. Negotiation of one term does not exclude the rest of a standard contract. The supplier who claims a standard term was individually negotiated bears the burden of proof (art.~3(2)). The Annex is an indicative, non-exhaustive list (art.~3(3)).\src{CO s.6}
+\end{definitionbox}
+
+\section{Unilateral changes: the Annex and ius variandi}
+
+\begin{definitionbox}[Annex, points 1(j) and 2(b)]
+Point 1(j): terms enabling the supplier to alter the terms of the contract unilaterally without a valid reason which is specified in the contract may be regarded as unfair.
+
+Point 2(b): point 1(j) is without hindrance to terms under which a supplier of financial services reserves the right to alter the interest rate payable by or to the consumer, or other charges, without notice where there is a valid reason, provided that the supplier informs the consumer at the earliest opportunity and the consumer is free to dissolve the contract immediately.\src{CO s.7}
+\end{definitionbox}
+
+\begin{definitionbox}[ius variandi in national practice]
+In many jurisdictions this has resulted in the following rule:
+\begin{enumerate}
+\item the contract is of indeterminate duration;
+\item the right to change rates, prices and other conditions unilaterally is provided by a clause specifically approved by the customer;
+\item a justified reason exists;
+\item the change is communicated expressly to the customer with the formula ``Proposal for a unilateral modification of the contract'', with a minimum notice (for example two months).\src{CO s.8}
+\end{enumerate}
+The customer may withdraw from the contract without penalty if he does not accept the change.\src{OS p.7}
+\end{definitionbox}
+
+The rationale: contracts of indeterminate duration expose the bank to long-term economic and regulatory uncertainty, so a degree of flexibility is justified. In a fixed-term contract the bank priced that risk at the start, so it has no such need.\src{OS p.8}
+
+\section{Consequences of an unfair term}
+
+Art.~6(1): unfair terms are not binding on the consumer, and the contract continues to bind the parties on the other terms if it can continue without the unfair one.\src{CO s.9}
+
+\begin{itemize}
+\item Gutiérrez Naranjo (C-154/15, C-307/15, C-308/15, para.~61): an unfair term must be regarded, in principle, as never having existed. The consumer is restored to the legal and factual situation he would have been in without it.\src{CO s.9}
+\item Kásler (C-26/13, paras~80--81): when nullity of the whole contract would harm the consumer (for example by making the whole loan repayable at once), the national court may exceptionally replace the unfair term with a supplementary provision of national law, which is presumed not to contain unfair terms, so the contract can continue.\src{CO s.10}
+\end{itemize}
+
+\section{Decision tree: can the bank change the contract unilaterally?}
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 6mm]
+\node[q=4cm] (c) {Consumer contract with pre-formulated terms?};
+\node[a, right=of c] (c1) {General contract law: no unilateral change without agreement};
+\node[q=4cm, below=of c] (d) {Indeterminate duration (current account, open-ended credit line)?};
+\node[x, right=of d] (d1) {No: fixed-term loan; change not allowed (unfair term, art.~3 and Annex 1(j))};
+\node[q=4cm, below=of d] (cl) {Clause in the contract, specifically approved by the customer?};
+\node[x, right=of cl] (cl1) {No: no ius variandi};
+\node[q=4cm, below=of cl] (r) {Justified reason, specified in the contract, and change proportionate to it?};
+\node[x, right=of r] (r1) {No: unfair; not binding (art.~6)};
+\node[q=4cm, below=of r] (n) {Express notice, ``Proposal for a unilateral modification'', minimum notice (e.g.\ two months), right to withdraw?};
+\node[x, right=of n] (n1) {No: change not effective. Check Annex 2(b) for interest rates};
+\node[a=4cm, below=of n] (ok) {Change valid; customer may withdraw without penalty};
+\draw[arr] (c) -- node[lab]{no} (c1);
+\draw[arr] (c) -- node[lab]{yes} (d);
+\draw[arr] (d) -- node[lab]{no} (d1);
+\draw[arr] (d) -- node[lab]{yes} (cl);
+\draw[arr] (cl) -- node[lab]{no} (cl1);
+\draw[arr] (cl) -- node[lab]{yes} (r);
+\draw[arr] (r) -- node[lab]{no} (r1);
+\draw[arr] (r) -- node[lab]{yes} (n);
+\draw[arr] (n) -- node[lab]{no} (n1);
+\draw[arr] (n) -- node[lab]{yes} (ok);
+\end{tikzpicture}
+\srcnote{CO s.4--9; OS p.7--8, 18--19}
+\end{center}
+
+\section{Applied points from the cases}
+
+\begin{enumerate}
+\item General rule: a bank cannot change a contract unilaterally. A clause allowing it, in a pre-formulated consumer contract, is presumed unfair under art.~3 and Annex~1(j). Ius variandi is the exception, under the conditions above.\src{CO s.5--8; OS p.7}
+\item A five-year loan has a definite duration: the bank cannot change its economic conditions unilaterally, even after a change in ECB monetary policy.\src{OS p.8}
+\item A current account is of indeterminate duration and an ECB policy change can be a justified reason. A change with immediate effect on the day of notification fails the notice requirement of national practice. Unless the clause meets Annex~2(b) (interest rate, valid reason, information at the earliest opportunity, free immediate termination), the change is not binding on the customer.\src{CO s.7--8; Mock C3}
+\item Banca Ole applied the change without any notice and went beyond the ECB move (deposit rate cut by 0.15\%, overdraft raised by 0.2\%, against a policy rate change of 0.1\%) to expand its profits. The justified reason covers at most the part tied to the monetary policy change, and no notice was given: the change is unfair and not binding. The pre-contractual clause does not cure the missing notice.\src{S5 p.1--2; OS p.18--19}
+\item Who oversees it: changes to contractual conditions are a conduct matter. For a branch, conduct supervision is with the host State (France for the Corsican branch). Prudentially Banca Ole is a small Italian bank, a less significant institution supervised by the Italian authority within the SSM.\src{L2 s.15, 43; OS p.18}
+\end{enumerate}
+
+\begin{trapbox}
+\begin{itemize}
+\item Answering ``never'' or ``always'' to ``can a bank change a contract unilaterally?''. The answer is ``as a rule no; yes, in contracts of indeterminate duration, under four conditions''.\src{CO s.8}
+\item Treating a monetary policy change as a blanket justification. It justifies the change proportionate to it, and the notice is still required.\src{S5 p.1--2; OS p.19}
+\item Forgetting the consequence: the term is not binding, the rest of the contract continues (art.~6; Gutiérrez Naranjo).\src{CO s.9}
+\item Applying the UCTD to a business customer. It protects natural persons acting outside their trade.\src{CO s.4}
+\end{itemize}
+\end{trapbox}
+
+\begin{extrabox}[points that lift an answer]
+\begin{itemize}
+\item Quote Annex~2(b) when the change concerns an interest rate: it allows changes without notice for a valid reason, with immediate information and a right to dissolve. Then explain that national rules (the two-month notice) can be stricter.\src{CO s.7--8}
+\item Mention Kásler when the consequence of nullity would hurt the consumer.\src{CO s.10}
+\item \beyond{Art.~54 PSD2}: changes to a framework contract for payment services (such as a current account with a card) must be proposed at least two months before they apply; changes in interest or exchange rates may apply immediately if based on reference rates agreed in the contract. \beyond{In Italy, art.~118 of the Consolidated Banking Law (TUB)} sets the two-month notice and the ``Proposta di modifica unilaterale del contratto'' formula that the slide reproduces in English.\src{CO s.8}
+\end{itemize}
+\end{extrabox}
